@@ -1,0 +1,201 @@
+@charset "UTF-8";
+/* General Setup */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #2c2c2c; /* Dark gray background */
+    color: #f0f0f0; /* Light text color */
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto; /* Center the container */
+    background-color: #363636; /* Slightly lighter gray for the box */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Subtle shadow */
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff; /* White title */
+}
+
+/* Center title specifically (used on add/edit pages) */
+.center-title {
+    text-align: center !important; /* Force centering */
+}
+
+/* Summary Section (Income/Expenses/Total) */
+.summary-container {
+    display: flex;
+    justify-content: space-around; /* Space out the boxes */
+    background-color: #444; /* Darker box background */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.summary-box {
+    text-align: center;
+}
+
+.summary-box span {
+    display: block;
+    font-size: 0.9em;
+    color: #ccc; /* Light gray label */
+    margin-bottom: 5px;
+}
+
+/* Specific colors for summary numbers */
+.income { color: #4CAF50; font-weight: bold; font-size: 1.2em; } /* Green */
+.expense { color: #f44336; font-weight: bold; font-size: 1.2em; } /* Red */
+.total { color: #f0f0f0; font-weight: bold; font-size: 1.2em; } /* Light text */
+
+/* Transaction List Section */
+.transaction-list h3 {
+    border-bottom: 2px solid #555; /* Separator line */
+    padding-bottom: 5px;
+    margin-top: 30px; /* Space above History */
+    color: #ffffff;
+}
+
+.transaction-item {
+    display: flex; /* Arrange items side-by-side */
+    justify-content: space-between; /* Push left/right content apart */
+    align-items: center; /* Vertically align items */
+    background-color: #444; /* Darker item background */
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-right: 5px solid; /* Colored border based on type */
+}
+
+/* Border colors */
+.expense-border { border-right-color: #f44336; } /* Red border for expense */
+.income-border { border-right-color: #4CAF50; } /* Green border for income */
+
+.transaction-item .left {
+    display: flex;
+    flex-direction: column; /* Stack description and category */
+}
+
+.transaction-item .description {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #ffffff;
+}
+
+.transaction-item .category {
+    font-size: 0.9em;
+    color: #ccc; /* Light gray category text */
+}
+
+.transaction-item .right {
+    display: flex;
+    align-items: center; /* Align amount, edit, delete buttons */
+}
+
+.transaction-item .amount {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-right: 15px; /* Space between amount and buttons */
+}
+
+/* Amount text colors */
+.expense-text { color: #f44336; } /* Red amount for expense */
+.income-text { color: #4CAF50; } /* Green amount for income */
+
+/* Delete button style (red 'x') */
+.delete-btn {
+    background-color: #c0392b; /* Darker red */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 50%; /* Make it round */
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    line-height: 1; /* Adjust for better vertical alignment */
+}
+
+/* Edit button style (blue 'Edit') */
+.edit-btn {
+    background-color: #3498db; /* Blue */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.8em;
+    margin-right: 5px; /* Space between Edit and Delete */
+    line-height: 1.2;
+}
+
+/* Add Button (Floating Action Button style) */
+.add-button {
+    position: fixed; /* Keep it fixed on screen */
+    bottom: 30px;
+    right: 30px;
+    background-color: #e74c3c; /* Bright red */
+    color: white;
+    font-size: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Make it round */
+    text-align: center;
+    line-height: 60px; /* Vertically center the '+' */
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    z-index: 1000; /* Ensure it's on top */
+}
+
+/* Form Page Styles (add-transaction.jsp / edit-transaction.jsp) */
+.form-container {
+    background-color: #363636; /* Same as main container */
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+/* Style for input fields and select dropdowns */
+.form-group input,
+.form-group select {
+    width: 100%; /* Use full width */
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #444;
+    color: #f0f0f0;
+    border-radius: 5px;
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Style for Submit and Cancel buttons */
+.submit-btn, .cancel-btn {
+    display: inline-block; /* Allow side-by-side if needed, but use 100% width */
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    box-sizing: border-box;
+    margin-top: 10px; /* Add space above buttons */
+}
+.submit-btn {
+    background-color: #e74c3c; /* Red submit button */
+    color: white;
+    margin-bottom: 10px; /* Space between buttons */
+}
+.cancel-btn {
+    background-color: #555; /* Gray cancel button */
+    color: #f0f0f0;
+}
